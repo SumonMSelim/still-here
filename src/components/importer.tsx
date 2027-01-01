@@ -4,7 +4,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { importAws } from "@/lib/aws";
 import { checkSize, type Columns, guessColumns, importAccounts, importStaff, type RowError, type Table, readCsv } from "@/lib/import";
-import { sourceLabel } from "@/lib/display";
+import { localDay, sourceLabel } from "@/lib/display";
 import type { Account, Person } from "@/lib/match";
 import { Review } from "@/components/review";
 
@@ -245,7 +245,7 @@ function CloudLoader({ onResult }: { onResult: (result: ParseResult<Account> | n
 /** The whole flow for a real company: pick files, check the columns, see who is still in. */
 export function Importer() {
   // The visitor's own date, read in the browser: this page is built once and served for weeks.
-  const [today] = useState(() => new Date().toLocaleDateString("en-CA"));
+  const [today] = useState(() => localDay());
   const [staff, setStaff] = useState<ParseResult<Person> | null>(null);
   const [accounts, setAccounts] = useState<Record<string, ParseResult<Account>>>({});
   const [showResult, setShowResult] = useState(false);

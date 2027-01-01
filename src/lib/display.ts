@@ -29,4 +29,7 @@ export const accountName = (a: Account): string =>
 export const formatDate = (iso: string) =>
   new Intl.DateTimeFormat("en-US", { dateStyle: "medium", timeZone: "UTC" }).format(new Date(`${iso}T00:00:00Z`));
 
+/** Today as YYYY-MM-DD on the visitor's own calendar. toISOString would give the UTC day. */
+export const localDay = (now = new Date()) => now.toLocaleDateString("en-CA");
+
 export const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
