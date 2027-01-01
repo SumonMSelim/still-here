@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { SignIn } from "@/components/sign-in";
 import { backend } from "@/lib/backend";
-import { formatDate } from "@/lib/display";
+import { formatDate, localDay } from "@/lib/display";
 import { type Finding, type Links, type Person } from "@/lib/match";
 import { buildSave } from "@/lib/save";
 
@@ -36,7 +36,7 @@ export function SaveReview({ findings, links, removed, people }: {
       } else {
         setNeedsSignIn(false);
         const saved = await backend().rpc("save_review", {
-          p_label: `Review of ${formatDate(new Date().toISOString().slice(0, 10))}`,
+          p_label: `Review of ${formatDate(localDay())}`,
           p_findings: buildSave(findings, links, removed, people),
         });
         if (saved.error) throw new Error(saved.error.message);
