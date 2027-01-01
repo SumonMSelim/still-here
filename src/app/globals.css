@@ -1,0 +1,62 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-body);
+  --font-display: var(--font-heading);
+  --color-paper: #f4f6f8;
+  --color-ink: #14212e;
+  --color-muted: #51606f;
+  --color-line: #d3dae1;
+  --color-alarm: #c2321b;
+  --color-alarm-soft: #fdece8;
+  --color-safe: #17694a;
+  --color-safe-soft: #e4f3ec;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-ink);
+  outline-offset: 2px;
+}
+
+/* The saved review prints as a plain record: no site chrome, no buttons. */
+@media print {
+  body {
+    background: white;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  main {
+    max-width: none !important;
+    padding: 0 !important;
+  }
+}
+
+.stamp {
+  rotate: -6deg;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .stamp {
+    animation: stamp 180ms ease-out;
+  }
+
+  @keyframes stamp {
+    from {
+      opacity: 0;
+      scale: 1.6;
+    }
+  }
+}
+
+/* Headings take focus only from code, to keep the reading position. They are not controls, so they show no ring. */
+[tabindex="-1"]:focus {
+  outline: none;
+}
