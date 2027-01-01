@@ -5,7 +5,7 @@
 Still Here finds the accounts that people who left your company can still use. It compares your staff list with the user
 lists of your tools, shows what to remove first, and asks you about the ones it can't be sure of.
 
-**Live app:** https://still-here.amplify.app
+**Live app:** https://still-here.amplify.app | **Demo video:** https://youtu.be/aVR5PC7Ulr0
 
 It is for the founder or only IT person at a small company: no security team, no budget for an access-review product.
 
